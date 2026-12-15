@@ -1,0 +1,300 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\setlist[itemize]{label=-}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\contentsname}{Spis treści}
+\renewcommand{\figurename}{Rysunek}
+\renewcommand{\tablename}{Tabela}
+
+\begin{document}
+
+% --- STRONA TYTUŁOWA / METRYCZKA ---
+\thispagestyle{empty}
+\noindent
+\setlength{\arrayrulewidth}{0.7pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.2cm}|}
+\hline
+\textbf{Politechnika Rzeszowska} \newline
+Katedra Energoelektroniki i Elektroenergetyki &
+\textbf{Wykonawcy:} \newline
+Brajan Tronina \newline
+Damian Barzyk &
+\textbf{Grupa nr:} \newline
+9/7 &
+\textbf{Nr ćwicz.:} \newline
+3 &
+\textbf{Ocena:} \\
+\hline
+\multicolumn{5}{|>{\raggedright\arraybackslash}p{16.2cm}|}{%
+  \textbf{Przedmiot:} Projektowanie systemów infrastruktury krytycznej%
+} \\
+\hline
+\multicolumn{2}{|>{\raggedright\arraybackslash}p{8.35cm}|}{%
+  \textbf{Temat ćwiczenia:} \newline
+  Badania przekształtnika DC-AC, jednofazowy mostkowy falownik
+napięcia PWM
+%
+} &
+\textbf{Data wyk.:} \newline
+1.12.2026 &
+\textbf{Data odd.:} \newline
+15.12.2026 &
+\textbf{Podpis:} \\
+\hline
+\end{tabular}
+
+\vspace{1.5cm}
+
+\tableofcontents
+\addcontentsline{toc}{section}{Cel ćwiczenia}
+
+\newpage
+
+% --- CEL ĆWICZENIA ---
+\section*{Cel ćwiczenia}
+Celem ćwiczenia jest zbadanie pracy jednofazowych przekształtników jednopulsowych, niesterowanego i sterowanego. Obejmuje ono analizę przebiegów prądów i napięć, wyznaczenie wartości średnich, skutecznych i współczynnika mocy oraz charakterystyk sterowania przekształtnika.
+
+% --- ROZDZIAŁ 1 ---
+\section{Program ćwiczenia}
+
+\subsection{Prostownik diodowy}
+ednopulsowy prostownik jednopołówkowy składa się ze źródła napięcia przemiennego, diody i obciążenia. Ponieważ dioda przewodzi tylko przy dodatnim napięciu wejściowym, na odbiorniku pojawiają się jednokierunkowe impulsy o częstotliwości sieci. W układzie porównano diodę idealną ($U_F = 0\text{ V}$) z rzeczywistą 1N4007 ($U_F = 1{,}1\text{ V}$) dla obciążenia rezystancyjnego ($R = 21\ \Omega$) oraz rezystancyjno-indukcyjnego ($R = 21\ \Omega$, $L = 18\text{ mH}$).
+
+\subsubsection{Schemat układu pomiarowego}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{1.png}
+  \caption{Schemat symulacyjny układu przekształtnika jednopulsowego niesterowanego (diodowego idealnego).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{2.png}
+  \caption{Przebiegi napięć $V(D1)$, $V(R1)$, $U_{\sin}$ w układzie przy zastosowaniu elementu półprzewodnikowego idealnego: $V(D1)$ -- napięcie diody prostowniczej, $V(R1)$ -- napięcie na odbiorniku (rezystorze), $U_{\sin}$ -- napięcie zasilające.}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{3.png}
+  \caption{Schemat symulacyjny układu przekształtnika jednopulsowego niesterowanego (diodowego rzeczywistego).}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{4.png}
+  \caption{Przebiegi napięć $V(D1)$, $V(R1)$, $U_{\sin}$ w układzie przy zastosowaniu elementu półprzewodnikowego rzeczywistego: $V(D1)$ -- napięcie diody prostowniczej, $V(R1)$ -- napięcie na odbiorniku (rezystorze), $U_{\sin}$ -- napięcie zasilające.}
+\end{figure}
+
+\noindent\textbf{Spadek napięcia na diodzie rzeczywistej.} Procentowy udział spadku napięcia na odwzorowanej diodzie rzeczywistej w stosunku do napięcia linii zasilającej:
+\begin{align*}
+  U_{\sin,\max} &= 325{,}000\text{ V} \\
+  V(R1)_{\max} &= 323{,}89\text{ V}\text{ V} \\
+  \Delta U\% &= \frac{U_{\sin,\max} - V(R1)_{\max}}{U_{\sin,\max}} \cdot 100\% \approx 0{,}34\%
+\end{align*}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{5.png}
+  \caption{Pomiar spadku napięcia na diodzie rzeczywistej w programie Simview.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.5\linewidth]{6.png}
+  \caption{Schemat symulacyjny układu przekształtnika jednopulsowego niesterowanego (diodowego) przy obciążeniu rezystancyjno-indukcyjnym $RL$ ($R_{1}=21\ \Omega$, $L_{1}=18\text{ mH}$, dioda o spadku $1{,}1\text{ V}$).}
+\end{figure}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{7.png}
+  \caption{Przebiegi w układzie z diodą D1 przy obciążeniu $RL$: $U_{\sin}$, $U_{d}$, $V(R1)$, $V(L1)$, $V(D1)$ oraz $I(R1)$.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{8.png}
+  \caption{Pomiar wartości średnich, skutecznych i współczynnika mocy w układzie z diodą D1 przy obciążeniu $RL$ (okno pomiarowe $t=60\dots100\text{ ms}$, dwa okresy).}
+\end{figure}
+
+\subsubsection{Tabele wyników pomiarów i obliczeń}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Wyniki pomiarów dla przekształtnika diodowego przy różnych wariantach pracy.}
+  \begin{tabular}{clccccc}
+    \toprule
+    Lp. & Wariant układu & $U_{d,\mathrm{AV}}$ [V] & $U_{d,\mathrm{RMS}}$ [V] & $I_{\mathrm{AV}}$ [A] & $I_{\mathrm{RMS}}$ [A] & $PF$ \\
+    \midrule
+    1 & Obciążenie R, dioda idealna & 103,451 & 162,500 & 4,926 & 7,738 & 0,707 \\
+    2 & Obciążenie R, dioda rzeczywista & 102,903 & 161,806 & 4,900 & 7,705 & 0,707 \\
+    3 & Obciążenie RL, dioda rzeczywista & 101,148 & 162,155 & 4,818 & 7,476 & 0,686 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection{Wzory wykorzystane do obliczeń i przykładowe obliczenia}
+
+Względny spadek napięcia na diodzie rzeczywistej (względem amplitudy wejścia):
+\begin{equation}
+\Delta U = \frac{U_{\sin,\max} - V(R1){\max}}{U{\sin,\max}} \cdot 100\%
+\end{equation}
+gdzie $U_{\sin,\max}$ oznacza szczytową wartość napięcia źródła, a $V(R1)_{\max}$ — maksymalne napięcie na obciążeniu $R1$.Wartość średnia oraz skuteczna napięcia wyjściowego na odbiorniku:
+\begin{equation}
+U_{\mathrm{AV}} = \frac{1}{T} \int_{0}^{T} u(t),\mathrm{d}t, \qquad U_{\mathrm{RMS}} = \sqrt{\frac{1}{T} \int_{0}^{T} u^{2}(t),\mathrm{d}t}
+\end{equation}
+przy czym $T$ to pełny okres sygnału zasilającego.Współczynnik mocy układu prostowniczego:
+\begin{equation}
+PF = \frac{P}{S} = \frac{P}{U_{\sin,\mathrm{RMS}} I_{\mathrm{RMS}}}
+\end{equation}
+gdzie $P$ to moc czynna oddawana przez źródło, $S$ — moc pozorna, $U_{\sin,\mathrm{RMS}}$ — wartość skuteczna napięcia wejściowego, a $I_{\mathrm{RMS}}$ — wartość skuteczna prądu pobieranego ze źródła.
+
+Przykładowe obliczenie ($R$, dioda idealna, $U_{m}=325\text{ V}$):
+\[
+  U_{\mathrm{AV}} = \frac{U_{m}}{\pi} \approx 103{,}5\text{ V}, \qquad
+  U_{\mathrm{RMS}} = \frac{U_{m}}{2} \approx 162{,}5\text{ V}, \qquad
+  PF = \frac{1}{\sqrt{2}} \approx 0{,}707
+\]
+
+% --- ROZDZIAŁ 2 ---
+\section{Prostownik tyrystorowy z obciążeniem RL}
+Jednopulsowy przekształtnik tyrystorowy pozwala regulować średnie napięcie wyjściowe poprzez zmianę kąta załączenia $\vartheta_z$. W dodatniej półokresie tyrystor czeka na impuls bramkowy $I_{\mathrm{GT}}$ z generatora $\mathrm{G1}$, a po wysterowaniu przewodzi przez obciążenie $RL$, przy czym indukcyjność $L1$ podtrzymuje prąd aż do przejścia przez zero w kącie gaśnięcia $\vartheta_g$..
+
+\subsection{Schemat układu pomiarowego}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{9.png}
+  \caption{Schemat symulacyjny układu przekształtnika jednopulsowego sterowanego (tyrystorowego) z obciążeniem rezystancyjno-indukcyjnym $RL$ ($R_{1}=21\ \Omega$, $L_{1}=18\text{ mH}$, tyrystor o spadku $1{,}1\text{ V}$).}
+\end{figure}
+
+\subsection{Tabela wyników pomiarów i obliczeń}
+
+\begin{table}[H]
+  \centering
+  \caption{Wyniki pomiarów i obliczeń dla prostownika tyrystorowego z obciążeniem $RL$ w funkcji kąta załączenia $\vartheta_{z}$.}
+  \begin{tabular}{cccccccc}
+    \toprule
+    Lp. & $\vartheta_{z}$ [$^\circ$] & $PF$ & $U_{d,\mathrm{AV}}$ [V] & $I_{T,\mathrm{AV}}$ [A] & $I_{T,\mathrm{RMS}}$ [A] & $U_{dr}$ & $k_{i}$ \\
+    \midrule
+    1 & 0 & 0,6861 & 101,148 & 4,818 & 7,476 & 1,000 & 1,552 \\
+    2 & 10 & 0,6849 & 100,408 & 4,782 & 7,463 & 0,993 & 1,561 \\
+    3 & 20 & 0,6797 & 98,094 & 4,672 & 7,407 & 0,970 & 1,585 \\
+    4 & 30 & 0,6689 & 94,280 & 4,492 & 7,290 & 0,932 & 1,623 \\
+    5 & 40 & 0,6510 & 89,083 & 4,247 & 7,095 & 0,881 & 1,671 \\
+    6 & 50 & 0,6253 & 82,913 & 3,945 & 6,815 & 0,820 & 1,728 \\
+    7 & 60 & 0,5915 & 75,505 & 3,594 & 6,445 & 0,746 & 1,793 \\
+    8 & 70 & 0,5496 & 67,297 & 3,207 & 5,988 & 0,665 & 1,867 \\
+    9 & 80 & 0,5003 & 58,543 & 2,793 & 5,450 & 0,579 & 1,951 \\
+    10 & 90 & 0,4448 & 49,514 & 2,367 & 4,843 & 0,490 & 2,046 \\
+    11 & 100 & 0,3843 & 40,894 & 1,941 & 4,183 & 0,404 & 2,154 \\
+    12 & 110 & 0,3207 & 32,140 & 1,529 & 3,488 & 0,318 & 2,281 \\
+    13 & 120 & 0,2560 & 23,932 & 1,143 & 2,781 & 0,237 & 2,432 \\
+    14 & 130 & 0,1925 & 16,606 & 0,797 & 2,087 & 0,164 & 2,619 \\
+    15 & 140 & 0,1329 & 10,594 & 0,502 & 1,437 & 0,105 & 2,864 \\
+    16 & 150 & 0,0801 & 5,619 & 0,268 & 0,860 & 0,056 & 3,213 \\
+    17 & 160 & 0,0376 & 2,195 & 0,105 & 0,397 & 0,022 & 3,789 \\
+    18 & 170 & 0,0097 & 0,371 & 0,018 & 0,093 & 0,004 & 5,097 \\
+    19 & 179 & 0,1089 & 0,000 & 0,000 & 0,000 & 0,000 & 16,777 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Wzory wykorzystane do obliczeń i przykładowe obliczenia}
+
+\begin{equation}
+  U_{dr} = \frac{U_{d\vartheta}}{U_{d0}}
+\end{equation}
+gdzie: $U_{dr}$ -- wartość względna napięcia odbiornika, $U_{d0}$ -- wartość średnia napięcia odbiornika dla kąta $\vartheta_{z}=0$, $U_{d\vartheta}$ -- wartość średnia napięcia odbiornika dla danego kąta $\vartheta_{z}$.
+
+\begin{equation}
+  k_{i} = \frac{I_{T,\mathrm{RMS}}}{I_{T,\mathrm{AV}}}
+\end{equation}
+
+\begin{equation}
+  \lambda_{T} = \vartheta_{g} - \vartheta_{z}
+\end{equation}
+gdzie: $\vartheta_{g}$ -- kąt gaśnięcia tyrystora, $\vartheta_{z}$ -- kąt załączenia.
+
+Przykładowe obliczenia dla kąta załączenia $\vartheta_{z}=30^{\circ}$ ($U_{d0}=101{,}148\text{ V}$, $U_{d30}=94{,}280\text{ V}$, $I_{T,\mathrm{AV}}=4{,}492\text{ A}$, $I_{T,\mathrm{RMS}}=7{,}290\text{ A}$):
+\[
+  U_{dr} = \frac{94{,}280}{101{,}148} \approx 0{,}932, \qquad
+  k_{i} = \frac{7{,}290}{4{,}492} \approx 1{,}623
+\]
+
+% --- ROZDZIAŁ 3 ---
+\section{Wykresy}
+
+\subsection{Prostownik diodowy}
+Dla jednopulsowego prostownika diodowego badano trzy dyskretne warianty pracy układu (dioda idealna i rzeczywista z obciążeniem $R$ oraz dioda rzeczywista z obciążeniem $RL$), dlatego wyniki zestawiono bezpośrednio w formie tabelarycznej w rozdziale 1.1.2 (tabela 1). Wykresy wygenerowano za pomocą skryptu w języku python
+
+\subsection{Prostownik tyrystorowy z obciążeniem RL}
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{wykres_Udr.png}
+  \caption{Charakterystyka sterowania $U_{dr} = f(\vartheta_{z})$ jednopołówkowego prostownika tyrystorowego z obciążeniem $RL$.}
+  \label{fig:udr}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{wykres_PF.png}
+  \caption{Zależność współczynnika mocy $PF = f(\vartheta_{z})$ od kąta załączenia tyrystora dla obciążenia $RL$.}
+  \label{fig:pf}
+\end{figure}
+\noindent\textit{Uwaga:} Odchylenie wartości $PF$ w ostatnim punkcie pomiarowym ($\vartheta_{z} = 179^\circ$, $PF = 0{,}1089$) wynika z zaniku przewodzenia i bardzo małych wartości prądu (rzędu $\mu\text{A}$), przy których obliczenia numeryczne w programie PSIM są obarczone istotnym błędem względnym.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{wykres_ki.png}
+  \caption{Zależność współczynnika kształtu prądu tyrystora $k_{i} = f(\vartheta_{z})$ od kąta załączenia $\vartheta_{z}$ dla obciążenia $RL$.}
+  \label{fig:ki}
+\end{figure}
+
+% --- ROZDZIAŁ 4 ---
+\section{Przebiegi}
+
+\subsection{Prostownik diodowy}
+Przebiegi czasowe zarejestrowane podczas badania jednopulsowego prostownika diodowego dla poszczególnych wariantów obciążenia i modelu diody zamieszczono w podrozdziale 1.1 (rys. 2, 4 oraz 7).
+
+\subsection{Prostownik tyrystorowy z obciążeniem RL}
+Dla prostownika tyrystorowego z obciążeniem rezystancyjno-indukcyjnym $RL$ ($R_{1}=21\ \Omega$, $L_{1}=18\text{ mH}$) zarejestrowano w programie Simview przebiegi czasowe dla trzech wybranych kątów załączenia tyrystora: $\vartheta_{z}=30^{\circ}$, $\vartheta_{z}=70^{\circ}$ oraz $\vartheta_{z}=130^{\circ}$.
+
+Na rysunkach poniżej przedstawiono kolejno:
+\begin{itemize}
+  \item $U_{\sin}$ -- napięcie zasilające sieci,
+  \item $U_{d}$ -- napięcie na odbiorniku rezystancyjno-indukcyjnym $RL$,
+  \item $I(R1)$ -- prąd odbiornika (prąd przewodzenia tyrystora),
+  \item $I_{GT}$ -- impuls wyzwalający bramkę tyrystora.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{10.png}
+  \caption{Przebiegi czasowe w prostowniku tyrystorowym z obciążeniem $RL$ dla kąta załączenia $\vartheta_{z}=30^{\circ}$.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{11.png}
+  \caption{Przebiegi czasowe w prostowniku tyrystorowym z obciążeniem $RL$ dla kąta załączenia $\vartheta_{z}=70^{\circ}$.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{12.png}
+  \caption{Przebiegi czasowe w prostowniku tyrystorowym z obciążeniem $RL$ dla kąta załączenia $\vartheta_{z}=130^{\circ}$.}
+\end{figure}
+
+% --- ROZDZIAŁ 5 ---
+\section{Uwagi i wnioski}
+Wprowadzenie indukcyjności wydłuża przewodzenie i pogarsza współczynnik mocy, a spadek napięcia na elemencie półprzewodnikowym delikatnie zmniejsza napięcie wyjściowe. Zwiększanie kąta załączenia pozwala regulować średnie napięcie na obciążeniu, ale jednocześnie obniża współczynnik mocy i podnosi współczynnik kształtu prądu, co oznacza gorsze wykorzystanie zaworu.
+
+\end{document}
